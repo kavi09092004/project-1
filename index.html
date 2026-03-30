@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG Arena Royale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-container">
+        <header>
+            <h1>RPG Arena Royale</h1>
+            <p id="connection-status" class="status-connecting">Connecting...</p>
+        </header>
+
+        <main class="canvas-wrapper">
+            <canvas id="gameCanvas" width="1600" height="1000"></canvas>
+            
+            <div id="overlay" class="game-overlay">
+                <h2 id="overlay-text">WAITING FOR PLAYERS</h2>
+                <div id="overlay-subtext"></div>
+                <button id="reconnect-btn" style="display: none;">Reconnect</button>
+            </div>
+
+            <!-- Shop Interface Overlay -->
+            <div id="shopMenu" class="shop-modal">
+                <h2>ITEM SHOP</h2>
+                <p class="shop-wallet">Wallet: 🪙<span id="shop-coins-val">0</span></p>
+                <div class="shop-items">
+                    <button class="shop-btn" onclick="buyItem('shotgun')">
+                        <strong>Shotgun</strong><br>🪙 50
+                    </button>
+                    <button class="shop-btn" onclick="buyItem('rifle')">
+                        <strong>Assault Rifle</strong><br>🪙 100
+                    </button>
+                    <button class="shop-btn" onclick="buyItem('sniper')">
+                        <strong>Sniper Rifle</strong><br>🪙 200
+                    </button>
+                    <button class="shop-btn" onclick="buyItem('health_pack')">
+                        <strong>Medkit</strong><br>🪙 25
+                    </button>
+                </div>
+                <p class="close-hint">Press <strong>B</strong> to close</p>
+            </div>
+        </main>
+
+        <div class="hud-bottom">
+            <div class="hud-coins">🪙 <span id="coin-count">0</span></div>
+            <div id="hotbar" class="hotbar-container">
+                <div class="hotbar-slot active" id="slot-0"><span class="keybind">1</span><img src="" class="item-icon" alt=""></div>
+                <div class="hotbar-slot" id="slot-1"><span class="keybind">2</span><img src="" class="item-icon" alt=""></div>
+                <div class="hotbar-slot" id="slot-2"><span class="keybind">3</span><img src="" class="item-icon" alt=""></div>
+                <div class="hotbar-slot" id="slot-3"><span class="keybind">4</span><img src="" class="item-icon" alt=""></div>
+                <div class="hotbar-slot" id="slot-4"><span class="keybind">5</span><img src="" class="item-icon" alt=""></div>
+            </div>
+        </div>
+
+        <section class="controls-hint">
+            <p>⌨️ <strong>WASD</strong>: Move | 🖱️ <strong>Click</strong>: Shoot | <strong>1-5</strong>: Select Item | <strong>B</strong>: Open Shop</p>
+        </section>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1. Start WebSocket Server (Backend)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/server.py",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "2. Serve Web Frontend (Port 8000)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "http.server",
+            "args": [
+                "8000"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "🚀 RUN FULL WEB GAME (Backend + Frontend)",
+            "configurations": [
+                "1. Start WebSocket Server (Backend)",
+                "2. Serve Web Frontend (Port 8000)"
+            ]
+        }
+    ]
+}
